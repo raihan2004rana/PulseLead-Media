@@ -963,7 +963,19 @@
 
           <!-- Contact Form -->
           <div class="form-card glass-card" data-reveal data-delay="100">
-            <form id="contactForm" novalidate>
+            <form
+              id="contactForm"
+              name="partnership-inquiry"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="partnership-inquiry" />
+              <p class="sr-only" aria-hidden="true">
+                <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
+
               <div class="form-grid">
                 <div class="field">
                   <label for="name">Full Name <span class="req">*</span></label>
@@ -991,7 +1003,7 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
-                <span>Prepare Partnership Inquiry</span>
+                <span id="submitBtnText">Send Partnership Inquiry</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m22 2-7 20-4-9-9-4Z"/>
                   <path d="M22 2 11 13"/>
@@ -999,34 +1011,34 @@
               </button>
 
               <p class="form-disclaimer">
-                Submitting prepares a ready-to-send inquiry for <strong>contact.raihanhasan@gmail.com</strong> so your message is delivered securely through your mail client or Telegram. See our <button type="button" class="inline-link" data-modal-open="privacyModal">Privacy Policy</button>.
+                Your inquiry is delivered directly to <strong>PulseLead Media</strong> (and we typically reply within 12&ndash;24 hours). See our <button type="button" class="inline-link" data-modal-open="privacyModal">Privacy Policy</button>.
               </p>
             </form>
 
-            <!-- Post-submit Ready Panel -->
+            <!-- Post-submit Feedback Panel -->
             <div class="form-feedback" id="formFeedback" hidden>
-              <div class="feedback-icon" aria-hidden="true">
+              <div class="feedback-icon" id="feedbackIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                   <polyline points="22 4 12 14.01 9 11.01"/>
                 </svg>
               </div>
-              <h3 class="feedback-title">Inquiry Ready to Send</h3>
+              <h3 class="feedback-title" id="feedbackTitle">Inquiry Sent Successfully!</h3>
               <p class="feedback-desc" id="feedbackSummary">
-                Thank you! Your structured partnership message has been prepared. Click below to send it directly to <strong>contact.raihanhasan@gmail.com</strong>, copy the summary, or reach out instantly on Telegram.
+                Thank you for reaching out. Your partnership inquiry has been submitted to PulseLead Media. For an even faster reply, feel free to message us on Telegram.
               </p>
               <div class="feedback-actions">
-                <a href="mailto:contact.raihanhasan@gmail.com" id="mailtoFallback" class="btn btn-primary btn-sm">
+                <a href="mailto:contact.raihanhasan@gmail.com" id="mailtoFallback" class="btn btn-primary btn-sm" hidden>
                   <span>Send via Email App</span>
                 </a>
                 <button type="button" id="copyInquiryBtn" class="btn btn-secondary btn-sm">
                   <span>Copy Message</span>
                 </button>
-                <a href="https://t.me/raihanofficial" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                <a href="https://t.me/raihanofficial" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="telegramCta">
                   <span>Ping @raihanofficial</span>
                 </a>
               </div>
-              <button type="button" id="resetFormBtn" class="inline-link feedback-reset">Edit or send another inquiry</button>
+              <button type="button" id="resetFormBtn" class="inline-link feedback-reset">Send another inquiry</button>
             </div>
           </div>
         </div>

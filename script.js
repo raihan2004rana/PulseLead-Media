@@ -239,7 +239,18 @@
   });
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackSummary = document.getElementById('feedbackSummary');
+    const telegramCta = document.getElementById('telegramCta');
+
+    const isLocalPreview =
+      window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       let allValid = true;
       let firstInvalid = null;
@@ -272,7 +283,7 @@
         messageVal,
         '',
         '---',
-        'Prepared via PulseLead Media website',
+        'Sent via PulseLead Media website',
       ].join('\n');
 
       const mailtoHref = `mailto:${AGENCY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestInquiryText)}`;
@@ -280,9 +291,57 @@
         mailtoFallback.setAttribute('href', mailtoHref);
       }
 
+      const formData = new FormData(contactForm);
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = 'Sending...';
+
+      let delivered = false;
+      if (!isLocalPreview) {
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          });
+          delivered = response.ok;
+        } catch (_err) {
+          delivered = false;
+        }
+      }
+
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtnText) submitBtnText.textContent = 'Send Partnership Inquiry';
+
+      if (delivered) {
+        contactForm.reset();
+        if (feedbackTitle) feedbackTitle.textContent = 'Inquiry Sent Successfully!';
+        if (feedbackSummary) {
+          feedbackSummary.innerHTML =
+            'Thank you! Your partnership inquiry has been delivered to <strong>PulseLead Media</strong>. We typically reply within 12&ndash;24 hours — or ping us directly on Telegram for a faster response.';
+        }
+        if (mailtoFallback) mailtoFallback.hidden = true;
+        if (telegramCta) {
+          telegramCta.classList.remove('btn-ghost');
+          telegramCta.classList.add('btn-primary');
+        }
+        showToast('Inquiry sent successfully!');
+      } else {
+        if (feedbackTitle) feedbackTitle.textContent = isLocalPreview ? 'Ready on Live Site (Local Preview)' : 'Send via Email or Telegram';
+        if (feedbackSummary) {
+          feedbackSummary.innerHTML = isLocalPreview
+            ? `Direct form submission runs automatically once hosted on Netlify. In local preview, you can send directly to <strong>${AGENCY_EMAIL}</strong>, copy the message, or ping Telegram.`
+            : `We couldn&rsquo;t submit the form automatically right now. Please send directly to <strong>${AGENCY_EMAIL}</strong>, copy your message, or ping us on Telegram.`;
+        }
+        if (mailtoFallback) mailtoFallback.hidden = false;
+        if (telegramCta) {
+          telegramCta.classList.remove('btn-primary');
+          telegramCta.classList.add('btn-ghost');
+        }
+        showToast(isLocalPreview ? 'Message prepared (local preview)' : 'Please use Email or Telegram');
+      }
+
       contactForm.hidden = true;
       formFeedback.hidden = false;
-      showToast('Partnership inquiry prepared');
     });
   }
 
