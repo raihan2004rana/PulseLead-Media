@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="52%" stop-color="#f1f5fb"/>
+      <stop offset="100%" stop-color="#e8f0fc"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneBody" x1="510" y1="100" x2="770" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="530" y1="120" x2="750" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="55%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="tileBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="tileIndigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="tileCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="tileEmerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <filter id="tileShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1e3a8a" flood-opacity="0.18"/>
+    </filter>
+    <filter id="glassShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Airy Studio Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <ellipse cx="640" cy="360" rx="460" ry="300" fill="url(#halo)"/>
+
+  <!-- Subtle Concentric Isometric Rings -->
+  <ellipse cx="640" cy="400" rx="330" ry="155" stroke="#cbd5e1" stroke-opacity="0.55" stroke-width="2"/>
+  <ellipse cx="640" cy="400" rx="430" ry="205" stroke="#bfdbfe" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 8"/>
+
+  <!-- Floor Soft Shadow -->
+  <ellipse cx="640" cy="616" rx="190" ry="26" fill="#0f172a" fill-opacity="0.07"/>
+
+  <!-- Sleek White Ceramic Smartphone -->
+  <g filter="url(#softShadow)">
+    <rect x="498" y="96" width="284" height="528" rx="48" fill="url(#phoneBody)" stroke="#ffffff" stroke-width="3"/>
+    <rect x="516" y="116" width="248" height="488" rx="36" fill="url(#screenGrad)" stroke="#cbd5e1" stroke-opacity="0.6" stroke-width="1.5"/>
+    <!-- Speaker pill -->
+    <rect x="602" y="136" width="76" height="10" rx="5" fill="#cbd5e1" fill-opacity="0.85"/>
+    <!-- Screen abstract cards -->
+    <rect x="542" y="176" width="196" height="104" rx="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="562" y="198" width="48" height="48" rx="14" fill="url(#tileBlue)"/>
+    <path d="M586 211V231M577 223L586 232L595 223" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="626" y="204" width="88" height="12" rx="6" fill="#94a3b8" fill-opacity="0.65"/>
+    <rect x="626" y="226" width="60" height="9" rx="4.5" fill="#cbd5e1"/>
+
+    <!-- Mini 2x2 grid inside phone -->
+    <rect x="542" y="302" width="90" height="90" rx="22" fill="url(#tileIndigo)" fill-opacity="0.92"/>
+    <circle cx="587" cy="347" r="18" fill="#ffffff" fill-opacity="0.24"/>
+    <rect x="648" y="302" width="90" height="90" rx="22" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+    <rect x="673" y="327" width="40" height="40" rx="12" fill="url(#tileCyan)" fill-opacity="0.85"/>
+
+    <rect x="542" y="410" width="90" height="90" rx="22" fill="#ffffff" stroke="#d1fae5" stroke-width="1.5"/>
+    <circle cx="587" cy="455" r="22" fill="url(#tileEmerald)"/>
+    <path d="M577 455L584 462L598 447" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="648" y="410" width="90" height="90" rx="22" fill="url(#tileBlue)" fill-opacity="0.16" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="672" y="434" width="42" height="42" rx="13" fill="url(#tileBlue)" fill-opacity="0.8"/>
+
+    <!-- Bottom pill CTA bar -->
+    <rect x="562" y="528" width="156" height="36" rx="18" fill="url(#tileBlue)"/>
+    <rect x="598" y="578" width="84" height="6" rx="3" fill="#94a3b8" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Floating Squircle App Tile Left Top (Royal Blue Download) -->
+  <g transform="translate(340 166) rotate(-9)" filter="url(#tileShadow)">
+    <rect width="118" height="118" rx="30" fill="url(#tileBlue)" stroke="#93c5fd" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M59 34V74M42 58L59 75L76 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 88H80" stroke="#bfdbfe" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Frosted Tile Left Bottom (Emerald Verified) -->
+  <g transform="translate(372 412) rotate(8)" filter="url(#glassShadow)">
+    <rect width="102" height="102" rx="26" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="51" cy="51" r="28" fill="url(#tileEmerald)"/>
+    <path d="M39 51L47.5 59.5L64 42.5" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating Squircle App Tile Right Top (Indigo Play/App) -->
+  <g transform="translate(838 148) rotate(10)" filter="url(#tileShadow)">
+    <rect width="112" height="112" rx="28" fill="url(#tileIndigo)" stroke="#a5b4fc" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="28" y="28" width="56" height="56" rx="16" fill="#ffffff" fill-opacity="0.22"/>
+    <polygon points="49,42 71,56 49,70" fill="#ffffff"/>
+  </g>
+
+  <!-- Floating Squircle App Tile Right Bottom (Cyan Sparkle/Star) -->
+  <g transform="translate(814 398) rotate(-7)" filter="url(#tileShadow)">
+    <rect width="116" height="116" rx="29" fill="url(#tileCyan)" stroke="#7dd3fc" stroke-opacity="0.65" stroke-width="2"/>
+    <path d="M58 29L65.5 48.5L86 56L65.5 63.5L58 83L50.5 63.5L30 56L50.5 48.5Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Subtle Floating Glass Spheres -->
+  <circle cx="298" cy="340" r="18" fill="#dbeafe" fill-opacity="0.8" stroke="#93c5fd" stroke-width="1.5"/>
+  <circle cx="964" cy="316" r="15" fill="#e0e7ff" fill-opacity="0.85" stroke="#a5b4fc" stroke-width="1.5"/>
+  <circle cx="940" cy="548" r="12" fill="#d1fae5" fill-opacity="0.9" stroke="#6ee7b7" stroke-width="1.5"/>
+  <circle cx="436" cy="560" r="10" fill="#e0f2fe" fill-opacity="0.9" stroke="#7dd3fc" stroke-width="1.5"/>
+</svg>
